@@ -9,6 +9,7 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.ConnectionPool
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
@@ -22,7 +23,7 @@ object NetworkModule {
 
     @Singleton
     @Provides
-    fun provideKaizenApi(): RoadtrippersApi {
+    fun provideYamaSoftApi(): RoadtrippersApi {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(provideGsonConverterFactory())
@@ -44,6 +45,11 @@ object NetworkModule {
         .dispatcher(
             Dispatcher().apply {
                 maxRequestsPerHost = 15
+            }
+        )
+        .addInterceptor(
+            HttpLoggingInterceptor().apply {
+                level = HttpLoggingInterceptor.Level.BODY
             }
         )
         .build()

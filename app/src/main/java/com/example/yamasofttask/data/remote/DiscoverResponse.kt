@@ -8,10 +8,11 @@ data class DiscoverResponse(
 
 data class PoiDto(
     @SerializedName("id") val id: Long,
-    @SerializedName("name") val name: String,
-    @SerializedName("url") val url: String,
-    @SerializedName("primary_category_display_name") val primaryCategory: String?,
-    @SerializedName("rating") val rating: Int?,
-    @SerializedName("v_320x320_url") val imageUrl: String?,
-    @SerializedName("loc") val loc: List<Double> // [lon, lat]
+    @SerializedName("name") val name: String = "",
+    @SerializedName("url") val url: String? = null,
+    @SerializedName("rating") val rating: Double? = null,
+    @SerializedName("primary_category_display_name") val primaryCategoryDisplayName: String? = null,
+    @SerializedName("v_320x320_url") val v320Url: String? = null,
+    @SerializedName("large_image_url") val largeImageUrl: String? = null,
+    @SerializedName("loc") val loc: List<Double>? = null
 )

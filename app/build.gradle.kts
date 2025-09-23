@@ -78,7 +78,15 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
+    implementation(libs.coil.compose)
     annotationProcessor(libs.room.compiler)
+
+    // Google Maps
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.google.maps.android:maps-compose:2.11.4")
+
+    // OkHttp logging interceptor for network debugging
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
     ksp(libs.hilt.compiler)
     ksp(libs.room.compiler)

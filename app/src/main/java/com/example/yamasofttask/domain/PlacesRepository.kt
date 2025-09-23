@@ -11,5 +11,9 @@ interface PlacesRepository {
 
     suspend fun toggleFavorite(placeId: Long): Boolean
 
-    suspend fun getFavorites(): List<Place>
+    suspend fun getFavorites(
+        swCorner: String,
+        neCorner: String,
+        pageSize: Int = 50
+    ): List<Place>
 }

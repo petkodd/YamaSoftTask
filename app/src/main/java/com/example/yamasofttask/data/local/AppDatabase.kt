@@ -8,7 +8,10 @@ import com.example.yamasofttask.data.local.entity.FavoritePlaceEntity
 import com.example.yamasofttask.data.local.entity.VehicleEntity
 
 @Database(
-    entities = [VehicleEntity::class, FavoritePlaceEntity::class],
+    entities = [
+        VehicleEntity::class,
+        FavoritePlaceEntity::class
+    ],
     version = 1,
     exportSchema = false
 )

@@ -50,4 +50,5 @@ object DataModule {
 
     @Provides
     fun provideFavoritePlaceDao(db: AppDatabase): FavoritePlaceDao = db.favoritePlaceDao()
+
 }

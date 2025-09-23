@@ -1,4 +1,7 @@
 package com.example.yamasofttask.presentation.navigation
 
-object Routes { const val Garage="garage"; const val Places="places"; const val Favorites="favorites" }
-
+object Routes {
+    const val GARAGE = "garage"
+    const val PLACES = "places"
+    const val FAVORITES = "favorites"
+}
